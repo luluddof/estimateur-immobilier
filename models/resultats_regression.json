@@ -1,0 +1,40 @@
+{
+  "decoupage": "temporel : train 2021-2023, test 2024",
+  "cible": "log(valeur_fonciere), métriques recalculées en euros",
+  "nb_lignes_train": 34197,
+  "nb_lignes_test": 9306,
+  "features": [
+    "type_local",
+    "surface_reelle_bati",
+    "nombre_pieces_principales",
+    "surface_terrain",
+    "latitude",
+    "longitude",
+    "code_departement",
+    "prix_m2_commune"
+  ],
+  "metriques_test": {
+    "baseline_mediane_commune": {
+      "MAE": 47071.0,
+      "RMSE": 67798.0,
+      "R2": 0.5304,
+      "MAPE_%": 39.64
+    },
+    "ridge": {
+      "MAE": 44921.0,
+      "RMSE": 64932.0,
+      "R2": 0.5692,
+      "MAPE_%": 36.4
+    },
+    "xgboost": {
+      "MAE": 39570.0,
+      "RMSE": 58462.0,
+      "R2": 0.6508,
+      "MAPE_%": 31.23
+    }
+  },
+  "modele_retenu": "xgboost",
+  "critere_choix": "MAE la plus faible sur le test",
+  "modele_sauvegarde": "xgboost ré-entraîné sur 2021-2024 (43503 ventes)",
+  "terrain_median_maison_m2": 880.0
+}

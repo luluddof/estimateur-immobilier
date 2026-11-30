@@ -1,0 +1,28 @@
+# Environnement Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Secrets : la clé API reste locale (voir .env.example)
+.env
+
+# Données DVF brutes : les conditions particulières de la licence interdisent
+# d'exposer ces données à l'indexation des moteurs de recherche (dépôt public).
+data/raw/
+# Données DVF nettoyées (une ligne par vente, avec date, prix, coordonnées) :
+# même contrainte que les brutes, et régénérables par scripts/preparer_donnees.py.
+data/ventes.csv
+
+# Modèle entraîné : régénérable (scripts/entrainer_modele.py), potentiellement lourd.
+# Les métriques (models/resultats_regression.json) restent versionnées.
+models/*.joblib
+
+# Divers
+.streamlit/secrets.toml
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
