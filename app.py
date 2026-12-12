@@ -247,9 +247,15 @@ def afficher_estimation(champs: dict) -> None:
             st.success(texte)
         else:
             st.info(texte)
+    bas, haut = mod_modele.bornes_verdict()
+    mini = f"{bas * prix_estime:,.0f}".replace(",", " ")
+    maxi = f"{haut * prix_estime:,.0f}".replace(",", " ")
     st.caption(
-        "Attention : la régression est entraînée sur des prix de **vente** (DVF), pas sur des prix "
-        "d'annonce, et ignore l'état du bien, le DPE, l'étage… Le verdict est indicatif."
+        f"Fourchette « dans la norme » : de {mini} € à {maxi} € "
+        f"(×{bas:.2f} à ×{haut:.2f} l'estimation). Sur les ventes 2024 du jeu de test, 80 % des prix "
+        "réels tombent dans cette fourchette autour de l'estimation du modèle. "
+        "La régression est entraînée sur des prix de **vente** (DVF), pas sur des prix d'annonce, "
+        "et ignore l'état du bien, le DPE, l'étage… Le verdict est indicatif."
     )
 
 
@@ -321,7 +327,7 @@ def onglet_estimer() -> None:
         infos = res["infos"]
         if infos:
             st.markdown("**Coût de l'appel**")
-            st.dataframe(pd.DataFrame([infos]).T.rename(columns={0: "valeur"}).astype(str), use_container_width=True)
+            st.dataframe(pd.DataFrame([infos]).T.rename(columns={0: "valeur"}).astype(str), width="stretch")
         if res.get("attendu"):
             st.markdown("**Valeurs attendues (annotation)**")
             comparaison = pd.DataFrame(
@@ -330,7 +336,7 @@ def onglet_estimer() -> None:
             comparaison["ok"] = [
                 "✔" if egal(a, b) else "✘" for a, b in zip(comparaison["extrait"], comparaison["attendu"])
             ]
-            st.dataframe(comparaison.astype(str), use_container_width=True)
+            st.dataframe(comparaison.astype(str), width="stretch")
 
     st.markdown("**Corriger les champs avant la régression** (facultatif)")
     champs = formulaire_champs(res["champs"], "llm")
@@ -351,8 +357,9 @@ EXPLICATIONS_METRIQUES = {
 def onglet_modele() -> None:
     st.header("Le modèle de régression")
     st.write(
-        "Le modèle est entraîné sur les ventes DVF 2021-2024 des départements 90, 25 et 70 "
-        "(appartements et maisons). Plusieurs modèles sont comparés sur un jeu de test."
+        "Le modèle est entraîné sur les ventes DVF des départements 90, 25 et 70 "
+        "(appartements et maisons). Découpage temporel : apprentissage sur 2021-2023, "
+        "test sur les ventes 2024, jamais vues pendant l'entraînement."
     )
     if not FICHIER_RESULTATS_REG.exists():
         st.info("Aucun résultat trouvé. Lancez `python scripts/entrainer_modele.py`.")
@@ -363,11 +370,36 @@ def onglet_modele() -> None:
         st.error(f"Lecture impossible de `{FICHIER_RESULTATS_REG.name}` : {e}")
         return
 
-    tableau = tableau_metriques(resultats)
-    if tableau is not None:
-        st.dataframe(tableau, use_container_width=True)
-    else:
-        st.json(resultats)
+    st.subheader("Expérience 1 : trois modèles sur le test 2024")
+    st.caption(f"{resultats.get('nb_lignes_train', '?')} ventes d'apprentissage, "
+               f"{resultats.get('nb_lignes_test', '?')} ventes de test. Cible : {resultats.get('cible', '?')}.")
+    metriques = resultats.get("metriques_test", {})
+    if metriques:
+        st.dataframe(pd.DataFrame(metriques).T, width="stretch")
+    st.write(f"Modèle retenu : **{resultats.get('modele_retenu', '?')}** ({resultats.get('critere_choix', '')}).")
+
+    par_type = resultats.get("metriques_test_par_type")
+    if par_type:
+        st.markdown("**Modèle retenu, par type de bien**")
+        st.dataframe(pd.DataFrame(par_type).T, width="stretch")
+
+    experience = resultats.get("experience_profondeur_xgboost")
+    if experience:
+        st.subheader("Expérience 2 : profondeur des arbres XGBoost")
+        st.caption(f"Protocole : {experience.get('protocole', '')}. Le test 2024 n'est pas utilisé pour ce choix.")
+        df = pd.DataFrame(experience["resultats"]).T
+        df.index.name = "max_depth"
+        st.dataframe(df, width="stretch")
+        st.line_chart(df)
+        st.write(f"Profondeur retenue : **{experience.get('profondeur_retenue')}**. Quand la profondeur augmente, "
+                 "l'erreur d'apprentissage chute alors que l'erreur de validation stagne : c'est le surapprentissage.")
+
+    intervalle = resultats.get("intervalle_80_ratio_reel_sur_estime")
+    if intervalle:
+        st.subheader("Seuil du verdict")
+        st.write(f"Sur le test 2024, 80 % des ventes ont un prix réel compris entre **×{intervalle[0]:.2f}** et "
+                 f"**×{intervalle[1]:.2f}** le prix estimé. Une annonce n'est dite sur- ou sous-évaluée "
+                 "que si son prix sort de cette fourchette : en dessous, l'écart peut venir de l'erreur du modèle.")
 
     st.markdown("**Lecture des métriques**")
     for nom, explication in EXPLICATIONS_METRIQUES.items():
@@ -377,85 +409,67 @@ def onglet_modele() -> None:
         st.json(resultats)
 
 
-def tableau_metriques(resultats) -> pd.DataFrame | None:
-    candidats = resultats
-    if isinstance(resultats, dict):
-        for cle in ("modeles", "models", "resultats", "metriques", "metrics"):
-            if cle in resultats:
-                candidats = resultats[cle]
-                break
-    try:
-        if isinstance(candidats, list) and candidats and all(isinstance(x, dict) for x in candidats):
-            df = pd.DataFrame(candidats)
-            for col in ("modele", "model", "nom", "name"):
-                if col in df.columns:
-                    df = df.set_index(col)
-                    break
-            return df
-        if isinstance(candidats, dict) and candidats and all(isinstance(v, dict) for v in candidats.values()):
-            df = pd.DataFrame(candidats).T
-            df = df[[c for c in df.columns if df[c].map(lambda x: not isinstance(x, (dict, list))).all()]]
-            return df if not df.empty else None
-    except Exception:
-        return None
-    return None
-
-
 def onglet_evaluation() -> None:
     st.header("Évaluation de l'extraction")
     st.write(
         "Comparaison des champs extraits par le LLM aux valeurs annotées à la main "
-        "(`data/annonces.jsonl`), en zero-shot et en few-shot."
+        "(`data/annonces.jsonl`, 30 annonces), sans exemples (zero-shot) et avec 3 exemples (few-shot). "
+        "Un nombre est compté juste à ±5 % près ; une commune après normalisation (accents, casse, tirets)."
     )
     fichiers = sorted(DOSSIER_RESULTATS.glob("extraction_*.json")) if DOSSIER_RESULTATS.exists() else []
     if not fichiers:
         st.info("Aucun résultat trouvé. Lancez `python scripts/evaluer_extraction.py`.")
         return
 
-    lignes = []
-    contenus = {}
+    rapports = {}
     for f in fichiers:
         try:
-            contenu = json.loads(f.read_text(encoding="utf-8"))
+            rapports[f.stem.replace("extraction_", "")] = json.loads(f.read_text(encoding="utf-8"))
         except Exception as e:
             st.warning(f"`{f.name}` illisible : {e}")
-            continue
-        contenus[f.name] = contenu
-        if isinstance(contenu, dict):
-            ligne = {"fichier": f.name}
-            ligne.update({k: v for k, v in contenu.items() if isinstance(v, (int, float, str, bool)) or v is None})
-            lignes.append(ligne)
-    if lignes and any(len(l) > 1 for l in lignes):
-        st.subheader("Synthèse")
-        st.dataframe(pd.DataFrame(lignes).set_index("fichier"), use_container_width=True)
 
-    for nom, contenu in contenus.items():
-        with st.expander(nom, expanded=len(contenus) == 1):
-            afficher_robuste(contenu)
+    synthese, champs, difficultes = {}, {}, {}
+    for nom, r in rapports.items():
+        g = r.get("metriques", {}).get("global", {})
+        synthese[nom] = {
+            "JSON valides": g.get("taux_json_valide"),
+            "annonces 100 % justes": g.get("annonce_entierement_correcte"),
+            "moyenne des champs": g.get("moyenne_champs"),
+            "tokens entrée": g.get("tokens_entree_moyen"),
+            "tokens sortie": g.get("tokens_sortie_moyen"),
+            "durée (s)": g.get("duree_moyenne_s"),
+        }
+        champs[nom] = {c: v.get("exactitude") for c, v in g.get("par_champ", {}).items()}
+        difficultes[nom] = {d: v.get("annonce_entierement_correcte")
+                            for d, v in r.get("metriques", {}).get("par_difficulte", {}).items()}
 
+    st.subheader("Synthèse")
+    st.dataframe(pd.DataFrame(synthese).T, width="stretch")
+    st.subheader("Exactitude par champ")
+    st.dataframe(pd.DataFrame(champs), width="stretch")
+    st.subheader("Annonces entièrement justes, par difficulté")
+    st.dataframe(pd.DataFrame(difficultes), width="stretch")
 
-def afficher_robuste(contenu) -> None:
-    if isinstance(contenu, list) and contenu and all(isinstance(x, dict) for x in contenu):
-        st.dataframe(pd.DataFrame(contenu).astype(str), use_container_width=True)
-        return
-    if not isinstance(contenu, dict):
-        st.json(contenu)
-        return
-    reste = {}
-    for cle, val in contenu.items():
-        if isinstance(val, dict) and val and all(not isinstance(v, (dict, list)) for v in val.values()):
-            st.markdown(f"**{cle}**")
-            st.dataframe(pd.DataFrame([val]).T.rename(columns={0: "valeur"}).astype(str), use_container_width=True)
-        elif isinstance(val, dict) and val and all(isinstance(v, dict) for v in val.values()):
-            st.markdown(f"**{cle}**")
-            st.dataframe(pd.DataFrame(val).T.astype(str), use_container_width=True)
-        elif isinstance(val, list) and val and all(isinstance(x, dict) for x in val):
-            st.markdown(f"**{cle}**")
-            st.dataframe(pd.DataFrame(val).astype(str), use_container_width=True)
-        else:
-            reste[cle] = val
-    if reste:
-        st.json(reste)
+    chaine = DOSSIER_RESULTATS / "chaine_complete.json"
+    if chaine.exists():
+        st.subheader("Impact sur le prix estimé")
+        contenu = json.loads(chaine.read_text(encoding="utf-8"))
+        st.json(contenu.get("synthese", {}))
+        st.dataframe(pd.DataFrame(contenu.get("annonces", [])), width="stretch")
+
+    for nom, r in rapports.items():
+        with st.expander(f"Erreurs détaillées : {nom}"):
+            erreurs = r.get("erreurs", [])
+            if not erreurs:
+                st.write("Aucune erreur.")
+            for e in erreurs:
+                st.markdown(f"**Annonce {e.get('id')}** ({e.get('difficulte')}) : {e.get('texte')}")
+                if e.get("note"):
+                    st.caption(f"Piège : {e['note']}")
+                if e.get("echec"):
+                    st.error(f"{e['echec'].get('type')} : {e['echec'].get('message', '')[:300]}")
+                else:
+                    st.dataframe(pd.DataFrame(e.get("champs_faux", {})).T.astype(str), width="stretch")
 
 
 st.title("Estimateur d'annonces immobilières")

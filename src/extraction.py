@@ -157,6 +157,7 @@ def extraire_avec_infos(
             modele=modele,
             response_format=Annonce,
             temperature=0,
+            max_tokens=600,
         )
     except (ValidationError, openai.LengthFinishReasonError) as e:
         raise ExtractionErreur(f"Réponse du LLM inexploitable : {e}") from e

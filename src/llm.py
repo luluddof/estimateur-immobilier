@@ -25,6 +25,8 @@ def get_client() -> OpenAI:
         _client = OpenAI(
             base_url=os.getenv("LLM_BASE_URL") or URL_PAR_DEFAUT,
             api_key=cle,
+            timeout=60,
+            max_retries=1,
         )
     return _client
 
@@ -48,6 +50,6 @@ def appeler(messages, modele=None, response_format=None, max_essais=5, **paramet
         except openai.RateLimitError:
             if essai == max_essais - 1:
                 raise
-            attente = 2 ** essai
+            attente = 2 ** (essai + 1)
             print(f"Limite de requêtes atteinte (429), nouvel essai dans {attente} s...")
             time.sleep(attente)

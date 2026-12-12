@@ -27,12 +27,56 @@
       "MAPE_%": 36.4
     },
     "xgboost": {
-      "MAE": 39570.0,
-      "RMSE": 58462.0,
-      "R2": 0.6508,
-      "MAPE_%": 31.23
+      "MAE": 39478.0,
+      "RMSE": 58630.0,
+      "R2": 0.6488,
+      "MAPE_%": 31.03
     }
   },
+  "metriques_test_par_type": {
+    "Appartement": {
+      "MAE": 26715.0,
+      "RMSE": 39688.0,
+      "R2": 0.6979,
+      "MAPE_%": 25.41
+    },
+    "Maison": {
+      "MAE": 49666.0,
+      "RMSE": 70171.0,
+      "R2": 0.5751,
+      "MAPE_%": 35.52
+    }
+  },
+  "experience_profondeur_xgboost": {
+    "protocole": "train 2021-2022, validation 2023, MAE en euros",
+    "resultats": {
+      "2": {
+        "MAE_train": 39252.0,
+        "MAE_validation": 43205.0
+      },
+      "4": {
+        "MAE_train": 35737.0,
+        "MAE_validation": 41577.0
+      },
+      "6": {
+        "MAE_train": 31095.0,
+        "MAE_validation": 40739.0
+      },
+      "8": {
+        "MAE_train": 24406.0,
+        "MAE_validation": 40593.0
+      },
+      "10": {
+        "MAE_train": 17440.0,
+        "MAE_validation": 40729.0
+      }
+    },
+    "profondeur_retenue": 8
+  },
+  "intervalle_80_ratio_reel_sur_estime": [
+    0.619,
+    1.496
+  ],
   "modele_retenu": "xgboost",
   "critere_choix": "MAE la plus faible sur le test",
   "modele_sauvegarde": "xgboost ré-entraîné sur 2021-2024 (43503 ventes)",

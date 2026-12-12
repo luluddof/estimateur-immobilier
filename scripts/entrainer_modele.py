@@ -46,12 +46,12 @@ def creer_ridge() -> Pipeline:
     return Pipeline([("preparation", preparation), ("modele", Ridge(alpha=1.0))])
 
 
-def creer_xgboost() -> Pipeline:
+def creer_xgboost(profondeur: int = 6) -> Pipeline:
     preparation = ColumnTransformer([
         ("categories", OneHotEncoder(handle_unknown="ignore"), VAR_CATEGORIELLES),
         ("numeriques", "passthrough", VAR_LOG + VAR_NUMERIQUES),
     ])
-    modele = XGBRegressor(n_estimators=600, learning_rate=0.05, max_depth=6,
+    modele = XGBRegressor(n_estimators=600, learning_rate=0.05, max_depth=profondeur,
                           subsample=0.8, colsample_bytree=0.8, min_child_weight=5,
                           random_state=GRAINE, n_jobs=-1)
     return Pipeline([("preparation", preparation), ("modele", modele)])
@@ -76,16 +76,38 @@ def main() -> None:
     y_train_log = np.log(train["valeur_fonciere"])
     y_test = test["valeur_fonciere"].to_numpy()
 
+    annee_validation = ANNEE_TEST - 1
+    sous_train = train[train["annee"] < annee_validation]
+    validation = train[train["annee"] == annee_validation]
+    references_val = calculer_references_prix_m2(sous_train)
+    sous_train = ajouter_prix_m2_commune(sous_train, references_val)
+    validation = ajouter_prix_m2_commune(validation, references_val)
+    profondeurs = {}
+    for profondeur in [2, 4, 6, 8, 10]:
+        pipeline = creer_xgboost(profondeur)
+        pipeline.fit(sous_train[FEATURES], np.log(sous_train["valeur_fonciere"]))
+        pred_train = np.exp(pipeline.predict(sous_train[FEATURES]))
+        pred_val = np.exp(pipeline.predict(validation[FEATURES]))
+        profondeurs[profondeur] = {
+            "MAE_train": metriques(sous_train["valeur_fonciere"].to_numpy(), pred_train)["MAE"],
+            "MAE_validation": metriques(validation["valeur_fonciere"].to_numpy(), pred_val)["MAE"],
+        }
+    profondeur_retenue = min(profondeurs, key=lambda p: profondeurs[p]["MAE_validation"])
+    print(f"\nProfondeur XGBoost (train 2021-{annee_validation - 1}, validation {annee_validation}) :")
+    print(pd.DataFrame(profondeurs).T.to_string())
+    print(f"Profondeur retenue : {profondeur_retenue}")
+
     resultats = {}
 
     pred_baseline = (X_test["prix_m2_commune"] * X_test["surface_reelle_bati"]).to_numpy()
     resultats["baseline_mediane_commune"] = metriques(y_test, pred_baseline)
 
-    modeles = {"ridge": creer_ridge(), "xgboost": creer_xgboost()}
+    modeles = {"ridge": creer_ridge(), "xgboost": creer_xgboost(profondeur_retenue)}
+    predictions = {}
     for nom, pipeline in modeles.items():
         pipeline.fit(X_train, y_train_log)
-        pred = np.exp(pipeline.predict(X_test))
-        resultats[nom] = metriques(y_test, pred)
+        predictions[nom] = np.exp(pipeline.predict(X_test))
+        resultats[nom] = metriques(y_test, predictions[nom])
 
     print("\nMétriques sur le test 2024 (en euros) :")
     print(pd.DataFrame(resultats).T.to_string())
@@ -93,9 +115,18 @@ def main() -> None:
     meilleur = min(modeles, key=lambda n: resultats[n]["MAE"])
     print(f"\nModèle retenu : {meilleur}")
 
+    ratio = y_test / predictions[meilleur]
+    intervalle_80 = [round(float(np.quantile(ratio, 0.10)), 3), round(float(np.quantile(ratio, 0.90)), 3)]
+    par_type = {
+        t: metriques(y_test[masque], predictions[meilleur][masque])
+        for t in ["Appartement", "Maison"]
+        for masque in [(test["type_local"] == t).to_numpy()]
+    }
+    print(f"Intervalle 80 % du ratio prix réel / prix estimé : {intervalle_80}")
+
     references_finales = calculer_references_prix_m2(ventes)
     tout = ajouter_prix_m2_commune(ventes, references_finales)
-    pipeline_final = creer_ridge() if meilleur == "ridge" else creer_xgboost()
+    pipeline_final = creer_ridge() if meilleur == "ridge" else creer_xgboost(profondeur_retenue)
     pipeline_final.fit(tout[FEATURES], np.log(tout["valeur_fonciere"]))
 
     pieces = ventes.assign(tranche=ventes["surface_reelle_bati"].map(tranche_surface))
@@ -115,6 +146,7 @@ def main() -> None:
         "pieces_par_surface": pieces_par_surface,
         "terrain_median_maison": terrain_median_maison,
         "metriques_test": resultats[meilleur],
+        "intervalle_80": intervalle_80,
     }
     joblib.dump(artefact, DOSSIER_MODELES / "modele_prix.joblib")
 
@@ -125,6 +157,13 @@ def main() -> None:
         "nb_lignes_test": int(len(test)),
         "features": FEATURES,
         "metriques_test": resultats,
+        "metriques_test_par_type": par_type,
+        "experience_profondeur_xgboost": {
+            "protocole": f"train 2021-{annee_validation - 1}, validation {annee_validation}, MAE en euros",
+            "resultats": profondeurs,
+            "profondeur_retenue": profondeur_retenue,
+        },
+        "intervalle_80_ratio_reel_sur_estime": intervalle_80,
         "modele_retenu": meilleur,
         "critere_choix": "MAE la plus faible sur le test",
         "modele_sauvegarde": f"{meilleur} ré-entraîné sur 2021-{ANNEE_TEST} ({len(ventes)} ventes)",

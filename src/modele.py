@@ -163,12 +163,21 @@ def predire_prix(annonce) -> float:
     return round(prediction, -2)
 
 
+def bornes_verdict() -> tuple[float, float]:
+    try:
+        bas, haut = charger_modele()["intervalle_80"]
+        return float(bas), float(haut)
+    except (FileNotFoundError, KeyError, TypeError, ValueError):
+        return 1 - SEUIL_VERDICT, 1 + SEUIL_VERDICT
+
+
 def verdict(prix_annonce: float, prix_estime: float) -> str:
     if prix_annonce is None or prix_estime is None or prix_estime <= 0:
         raise ValueError("Prix de l'annonce ou estimation manquant : verdict impossible.")
-    ecart = (prix_annonce - prix_estime) / prix_estime
-    if ecart > SEUIL_VERDICT:
+    bas, haut = bornes_verdict()
+    ratio = prix_annonce / prix_estime
+    if ratio > haut:
         return "sur-évaluée"
-    if ecart < -SEUIL_VERDICT:
+    if ratio < bas:
         return "sous-évaluée"
     return "dans la norme"

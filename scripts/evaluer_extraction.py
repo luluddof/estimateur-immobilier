@@ -180,18 +180,23 @@ def _type_echec(exc: Exception) -> str:
 
 
 def evaluer_mode(annonces, few_shot: bool, modele: str | None, delai: float) -> dict:
-    from src.extraction import extraire
+    from src.extraction import extraire_avec_infos
 
     mode = "few_shot" if few_shot else "zero_shot"
     resultats, erreurs = [], []
     nb_echecs = defaultdict(int)
+    tokens_entree, tokens_sortie = [], []
     for i, ann in enumerate(annonces):
         if i > 0 and delai > 0:
             time.sleep(delai)
         t0 = time.time()
         predit, echec = None, None
         try:
-            predit = _vers_dict(extraire(ann["texte"], few_shot=few_shot, modele=modele))
+            objet, infos = extraire_avec_infos(ann["texte"], few_shot=few_shot, modele=modele)
+            predit = _vers_dict(objet)
+            if infos.get("tokens_entree") is not None:
+                tokens_entree.append(infos["tokens_entree"])
+                tokens_sortie.append(infos.get("tokens_sortie") or 0)
         except Exception as exc:
             echec = {"type": _type_echec(exc), "exception": type(exc).__name__,
                      "message": str(exc)[:1000], "trace": traceback.format_exc(limit=3)[-1500:]}
@@ -213,6 +218,11 @@ def evaluer_mode(annonces, few_shot: bool, modele: str | None, delai: float) -> 
 
     metriques = agreger(resultats)
     metriques["global"]["echecs"] = dict(nb_echecs)
+    if tokens_entree:
+        metriques["global"]["tokens_entree_moyen"] = round(sum(tokens_entree) / len(tokens_entree), 1)
+        metriques["global"]["tokens_sortie_moyen"] = round(sum(tokens_sortie) / len(tokens_sortie), 1)
+    durees = [r["duree_s"] for r in resultats]
+    metriques["global"]["duree_moyenne_s"] = round(sum(durees) / len(durees), 2) if durees else None
     return {"mode": mode, "modele": modele or "defaut", "date": datetime.now().isoformat(timespec="seconds"),
             "n_annonces": len(annonces), "metriques": metriques,
             "erreurs": erreurs, "details": resultats}

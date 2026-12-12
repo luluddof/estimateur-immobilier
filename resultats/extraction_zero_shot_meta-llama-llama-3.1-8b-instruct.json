@@ -1,0 +1,2377 @@
+{
+  "mode": "zero_shot",
+  "modele": "meta-llama/llama-3.1-8b-instruct",
+  "date": "2026-12-12T19:57:12",
+  "n_annonces": 30,
+  "metriques": {
+    "global": {
+      "n": 30,
+      "taux_json_valide": 1.0,
+      "annonce_entierement_correcte": 0.7,
+      "par_champ": {
+        "type_bien": {
+          "exactitude": 1.0,
+          "exact_strict": 1.0
+        },
+        "surface_m2": {
+          "exactitude": 1.0,
+          "exact_strict": 1.0
+        },
+        "nb_pieces": {
+          "exactitude": 0.9,
+          "exact_strict": 0.9
+        },
+        "commune": {
+          "exactitude": 0.9333333333333333,
+          "exact_strict": 0.9333333333333333
+        },
+        "code_postal": {
+          "exactitude": 0.8666666666666667,
+          "exact_strict": 0.8666666666666667
+        },
+        "exterieur": {
+          "exactitude": 0.9333333333333333,
+          "exact_strict": 0.9333333333333333
+        },
+        "surface_terrain_m2": {
+          "exactitude": 0.9666666666666667,
+          "exact_strict": 0.9666666666666667
+        },
+        "prix_annonce": {
+          "exactitude": 1.0,
+          "exact_strict": 1.0
+        }
+      },
+      "moyenne_champs": 0.95,
+      "echecs": {},
+      "tokens_entree_moyen": 246.4,
+      "tokens_sortie_moyen": 80.7,
+      "duree_moyenne_s": 0.83
+    },
+    "par_difficulte": {
+      "facile": {
+        "n": 10,
+        "taux_json_valide": 1.0,
+        "annonce_entierement_correcte": 0.9,
+        "par_champ": {
+          "type_bien": {
+            "exactitude": 1.0,
+            "exact_strict": 1.0
+          },
+          "surface_m2": {
+            "exactitude": 1.0,
+            "exact_strict": 1.0
+          },
+          "nb_pieces": {
+            "exactitude": 1.0,
+            "exact_strict": 1.0
+          },
+          "commune": {
+            "exactitude": 1.0,
+            "exact_strict": 1.0
+          },
+          "code_postal": {
+            "exactitude": 1.0,
+            "exact_strict": 1.0
+          },
+          "exterieur": {
+            "exactitude": 0.9,
+            "exact_strict": 0.9
+          },
+          "surface_terrain_m2": {
+            "exactitude": 1.0,
+            "exact_strict": 1.0
+          },
+          "prix_annonce": {
+            "exactitude": 1.0,
+            "exact_strict": 1.0
+          }
+        },
+        "moyenne_champs": 0.9875
+      },
+      "moyen": {
+        "n": 10,
+        "taux_json_valide": 1.0,
+        "annonce_entierement_correcte": 0.6,
+        "par_champ": {
+          "type_bien": {
+            "exactitude": 1.0,
+            "exact_strict": 1.0
+          },
+          "surface_m2": {
+            "exactitude": 1.0,
+            "exact_strict": 1.0
+          },
+          "nb_pieces": {
+            "exactitude": 0.8,
+            "exact_strict": 0.8
+          },
+          "commune": {
+            "exactitude": 0.9,
+            "exact_strict": 0.9
+          },
+          "code_postal": {
+            "exactitude": 0.9,
+            "exact_strict": 0.9
+          },
+          "exterieur": {
+            "exactitude": 1.0,
+            "exact_strict": 1.0
+          },
+          "surface_terrain_m2": {
+            "exactitude": 1.0,
+            "exact_strict": 1.0
+          },
+          "prix_annonce": {
+            "exactitude": 1.0,
+            "exact_strict": 1.0
+          }
+        },
+        "moyenne_champs": 0.95
+      },
+      "piege": {
+        "n": 10,
+        "taux_json_valide": 1.0,
+        "annonce_entierement_correcte": 0.6,
+        "par_champ": {
+          "type_bien": {
+            "exactitude": 1.0,
+            "exact_strict": 1.0
+          },
+          "surface_m2": {
+            "exactitude": 1.0,
+            "exact_strict": 1.0
+          },
+          "nb_pieces": {
+            "exactitude": 0.9,
+            "exact_strict": 0.9
+          },
+          "commune": {
+            "exactitude": 0.9,
+            "exact_strict": 0.9
+          },
+          "code_postal": {
+            "exactitude": 0.7,
+            "exact_strict": 0.7
+          },
+          "exterieur": {
+            "exactitude": 0.9,
+            "exact_strict": 0.9
+          },
+          "surface_terrain_m2": {
+            "exactitude": 0.9,
+            "exact_strict": 0.9
+          },
+          "prix_annonce": {
+            "exactitude": 1.0,
+            "exact_strict": 1.0
+          }
+        },
+        "moyenne_champs": 0.9125
+      }
+    }
+  },
+  "erreurs": [
+    {
+      "id": 10,
+      "difficulte": "facile",
+      "note": null,
+      "texte": "Danjoutin (90400) - Appartement 4 pièces, 80 m², au dernier étage avec grande terrasse. Trois chambres, séjour, cuisine aménagée, garage en sous-sol. Prix : 149 000 €.",
+      "echec": null,
+      "champs_faux": {
+        "exterieur": {
+          "attendu": "terrasse",
+          "predit": "aucun"
+        }
+      }
+    },
+    {
+      "id": 12,
+      "difficulte": "moyen",
+      "note": "Studio = 1 pièce.",
+      "texte": "Studio de 24 m² à Besançon, quartier de la Bouloie, idéal étudiant. Kitchenette, salle d'eau, vendu loué. 69 000 €.",
+      "echec": null,
+      "champs_faux": {
+        "code_postal": {
+          "attendu": null,
+          "predit": "null"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "difficulte": "moyen",
+      "note": "3 chambres + séjour = 4 pièces (cuisine et salle de bains non comptées).",
+      "texte": "Offemont : maison de plain-pied comprenant 3 chambres + séjour, cuisine, salle de bains. 105 m² habitables sur une parcelle de 520 m² avec jardin. Prix : 219 000 €.",
+      "echec": null,
+      "champs_faux": {
+        "nb_pieces": {
+          "attendu": 4,
+          "predit": 3
+        }
+      }
+    },
+    {
+      "id": 15,
+      "difficulte": "moyen",
+      "note": "Surface en lettres, pièces à compter (salon + salle à manger + 3 chambres = 5).",
+      "texte": "Ornans, au cœur de la vallée de la Loue : maison de quatre-vingt-dix m² comprenant salon, salle à manger et trois chambres. Jardin sur un terrain de 700 m². Prix : 198 000 €.",
+      "echec": null,
+      "champs_faux": {
+        "nb_pieces": {
+          "attendu": 5,
+          "predit": 3
+        }
+      }
+    },
+    {
+      "id": 16,
+      "difficulte": "moyen",
+      "note": "Commune en majuscules, F2 = 2 pièces.",
+      "texte": "MORTEAU 25500 - F2 de 45 m² avec terrasse, dans une petite copropriété. Frontaliers bienvenus ! 135 000 €.",
+      "echec": null,
+      "champs_faux": {
+        "commune": {
+          "attendu": "Morteau",
+          "predit": "Mortea"
+        }
+      }
+    },
+    {
+      "id": 22,
+      "difficulte": "piege",
+      "note": "Ne pas additionner garage et cave à la surface habitable (70, pas 98).",
+      "texte": "Besançon, Chaprais : appartement T3 de 70 m², vendu avec un garage de 18 m² et une cave de 10 m². Sans balcon. Prix : 139 000 €.",
+      "echec": null,
+      "champs_faux": {
+        "code_postal": {
+          "attendu": null,
+          "predit": "null"
+        },
+        "surface_terrain_m2": {
+          "attendu": null,
+          "predit": 18.0
+        }
+      }
+    },
+    {
+      "id": 23,
+      "difficulte": "piege",
+      "note": "Pas de prix : null attendu.",
+      "texte": "Grandvillars, maison 5 pièces de 100 m² avec jardin, terrain de 800 m². Prix sur demande, contactez l'agence.",
+      "echec": null,
+      "champs_faux": {
+        "code_postal": {
+          "attendu": null,
+          "predit": "25170"
+        },
+        "exterieur": {
+          "attendu": "jardin",
+          "predit": "aucun"
+        }
+      }
+    },
+    {
+      "id": 24,
+      "difficulte": "piege",
+      "note": "Aucune commune citée : null attendu (ne pas inventer).",
+      "texte": "Secteur Nord Franche-Comté, appartement 2 pièces de 55 m² avec balcon, proche toutes commodités. Prix : 85 000 €.",
+      "echec": null,
+      "champs_faux": {
+        "commune": {
+          "attendu": null,
+          "predit": "Nord Franche-Comté"
+        }
+      }
+    },
+    {
+      "id": 30,
+      "difficulte": "piege",
+      "note": "Commune Valentigney (pas Montbéliard), 3 chambres + séjour + bureau = 5 pièces, terrain non indiqué.",
+      "texte": "Valentigney, quartier des Buis, bus direct pour Montbéliard. Maison de 105 m² : 3 chambres, séjour et bureau, terrasse. Prix : 155 000 €, honoraires de 5 % à la charge de l'acquéreur.",
+      "echec": null,
+      "champs_faux": {
+        "nb_pieces": {
+          "attendu": 5,
+          "predit": 3
+        },
+        "code_postal": {
+          "attendu": null,
+          "predit": "25400"
+        }
+      }
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "difficulte": "facile",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Appartement",
+            "predit": "Appartement"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 65,
+            "predit": 65.0
+          },
+          "nb_pieces": {
+            "ok": true,
+            "exact": true,
+            "attendu": 3,
+            "predit": 3
+          },
+          "commune": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Belfort",
+            "predit": "Belfort"
+          },
+          "code_postal": {
+            "ok": true,
+            "exact": true,
+            "attendu": "90000",
+            "predit": "90000"
+          },
+          "exterieur": {
+            "ok": true,
+            "exact": true,
+            "attendu": "balcon",
+            "predit": "balcon"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 98000,
+            "predit": 98000.0
+          }
+        },
+        "tout_ok": true,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Appartement",
+        "surface_m2": 65.0,
+        "nb_pieces": 3,
+        "commune": "Belfort",
+        "code_postal": "90000",
+        "exterieur": "balcon",
+        "surface_terrain_m2": null,
+        "prix_annonce": 98000.0
+      },
+      "duree_s": 1.42
+    },
+    {
+      "id": 2,
+      "difficulte": "facile",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Maison",
+            "predit": "Maison"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 110,
+            "predit": 110.0
+          },
+          "nb_pieces": {
+            "ok": true,
+            "exact": true,
+            "attendu": 5,
+            "predit": 5
+          },
+          "commune": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Héricourt",
+            "predit": "Héricourt"
+          },
+          "code_postal": {
+            "ok": true,
+            "exact": true,
+            "attendu": "70400",
+            "predit": "70400"
+          },
+          "exterieur": {
+            "ok": true,
+            "exact": true,
+            "attendu": "jardin",
+            "predit": "jardin"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 600,
+            "predit": 600.0
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 189000,
+            "predit": 189000.0
+          }
+        },
+        "tout_ok": true,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Maison",
+        "surface_m2": 110.0,
+        "nb_pieces": 5,
+        "commune": "Héricourt",
+        "code_postal": "70400",
+        "exterieur": "jardin",
+        "surface_terrain_m2": 600.0,
+        "prix_annonce": 189000.0
+      },
+      "duree_s": 0.87
+    },
+    {
+      "id": 3,
+      "difficulte": "facile",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Appartement",
+            "predit": "Appartement"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 48,
+            "predit": 48.0
+          },
+          "nb_pieces": {
+            "ok": true,
+            "exact": true,
+            "attendu": 2,
+            "predit": 2
+          },
+          "commune": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Besançon",
+            "predit": "Besançon"
+          },
+          "code_postal": {
+            "ok": true,
+            "exact": true,
+            "attendu": "25000",
+            "predit": "25000"
+          },
+          "exterieur": {
+            "ok": true,
+            "exact": true,
+            "attendu": "aucun",
+            "predit": "aucun"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 115000,
+            "predit": 115000.0
+          }
+        },
+        "tout_ok": true,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Appartement",
+        "surface_m2": 48.0,
+        "nb_pieces": 2,
+        "commune": "Besançon",
+        "code_postal": "25000",
+        "exterieur": "aucun",
+        "surface_terrain_m2": null,
+        "prix_annonce": 115000.0
+      },
+      "duree_s": 0.82
+    },
+    {
+      "id": 4,
+      "difficulte": "facile",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Maison",
+            "predit": "Maison"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 95,
+            "predit": 95.0
+          },
+          "nb_pieces": {
+            "ok": true,
+            "exact": true,
+            "attendu": 4,
+            "predit": 4
+          },
+          "commune": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Valdoie",
+            "predit": "Valdoie"
+          },
+          "code_postal": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "exterieur": {
+            "ok": true,
+            "exact": true,
+            "attendu": "jardin",
+            "predit": "jardin"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 450,
+            "predit": 450.0
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 175000,
+            "predit": 175000.0
+          }
+        },
+        "tout_ok": true,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Maison",
+        "surface_m2": 95.0,
+        "nb_pieces": 4,
+        "commune": "Valdoie",
+        "code_postal": null,
+        "exterieur": "jardin",
+        "surface_terrain_m2": 450.0,
+        "prix_annonce": 175000.0
+      },
+      "duree_s": 0.92
+    },
+    {
+      "id": 5,
+      "difficulte": "facile",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Appartement",
+            "predit": "Appartement"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 72,
+            "predit": 72.0
+          },
+          "nb_pieces": {
+            "ok": true,
+            "exact": true,
+            "attendu": 4,
+            "predit": 4
+          },
+          "commune": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Montbéliard",
+            "predit": "Montbéliard"
+          },
+          "code_postal": {
+            "ok": true,
+            "exact": true,
+            "attendu": "25200",
+            "predit": "25200"
+          },
+          "exterieur": {
+            "ok": true,
+            "exact": true,
+            "attendu": "balcon",
+            "predit": "balcon"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 79000,
+            "predit": 79000.0
+          }
+        },
+        "tout_ok": true,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Appartement",
+        "surface_m2": 72.0,
+        "nb_pieces": 4,
+        "commune": "Montbéliard",
+        "code_postal": "25200",
+        "exterieur": "balcon",
+        "surface_terrain_m2": null,
+        "prix_annonce": 79000.0
+      },
+      "duree_s": 0.78
+    },
+    {
+      "id": 6,
+      "difficulte": "facile",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Maison",
+            "predit": "Maison"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 130,
+            "predit": 130.0
+          },
+          "nb_pieces": {
+            "ok": true,
+            "exact": true,
+            "attendu": 6,
+            "predit": 6
+          },
+          "commune": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Vesoul",
+            "predit": "Vesoul"
+          },
+          "code_postal": {
+            "ok": true,
+            "exact": true,
+            "attendu": "70000",
+            "predit": "70000"
+          },
+          "exterieur": {
+            "ok": true,
+            "exact": true,
+            "attendu": "jardin",
+            "predit": "jardin"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 800,
+            "predit": 800.0
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 210000,
+            "predit": 210000.0
+          }
+        },
+        "tout_ok": true,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Maison",
+        "surface_m2": 130.0,
+        "nb_pieces": 6,
+        "commune": "Vesoul",
+        "code_postal": "70000",
+        "exterieur": "jardin",
+        "surface_terrain_m2": 800.0,
+        "prix_annonce": 210000.0
+      },
+      "duree_s": 0.8
+    },
+    {
+      "id": 7,
+      "difficulte": "facile",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Appartement",
+            "predit": "Appartement"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 58,
+            "predit": 58.0
+          },
+          "nb_pieces": {
+            "ok": true,
+            "exact": true,
+            "attendu": 3,
+            "predit": 3
+          },
+          "commune": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Pontarlier",
+            "predit": "Pontarlier"
+          },
+          "code_postal": {
+            "ok": true,
+            "exact": true,
+            "attendu": "25300",
+            "predit": "25300"
+          },
+          "exterieur": {
+            "ok": true,
+            "exact": true,
+            "attendu": "terrasse",
+            "predit": "terrasse"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 165000,
+            "predit": 165000.0
+          }
+        },
+        "tout_ok": true,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Appartement",
+        "surface_m2": 58.0,
+        "nb_pieces": 3,
+        "commune": "Pontarlier",
+        "code_postal": "25300",
+        "exterieur": "terrasse",
+        "surface_terrain_m2": null,
+        "prix_annonce": 165000.0
+      },
+      "duree_s": 0.86
+    },
+    {
+      "id": 8,
+      "difficulte": "facile",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Maison",
+            "predit": "Maison"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 100,
+            "predit": 100.0
+          },
+          "nb_pieces": {
+            "ok": true,
+            "exact": true,
+            "attendu": 5,
+            "predit": 5
+          },
+          "commune": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Lure",
+            "predit": "Lure"
+          },
+          "code_postal": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "exterieur": {
+            "ok": true,
+            "exact": true,
+            "attendu": "jardin",
+            "predit": "jardin"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 1000,
+            "predit": 1000.0
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 145000,
+            "predit": 145000.0
+          }
+        },
+        "tout_ok": true,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Maison",
+        "surface_m2": 100.0,
+        "nb_pieces": 5,
+        "commune": "Lure",
+        "code_postal": null,
+        "exterieur": "jardin",
+        "surface_terrain_m2": 1000.0,
+        "prix_annonce": 145000.0
+      },
+      "duree_s": 0.88
+    },
+    {
+      "id": 9,
+      "difficulte": "facile",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Appartement",
+            "predit": "Appartement"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 40,
+            "predit": 40.0
+          },
+          "nb_pieces": {
+            "ok": true,
+            "exact": true,
+            "attendu": 2,
+            "predit": 2
+          },
+          "commune": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Audincourt",
+            "predit": "Audincourt"
+          },
+          "code_postal": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "exterieur": {
+            "ok": true,
+            "exact": true,
+            "attendu": "balcon",
+            "predit": "balcon"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 52000,
+            "predit": 52000.0
+          }
+        },
+        "tout_ok": true,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Appartement",
+        "surface_m2": 40.0,
+        "nb_pieces": 2,
+        "commune": "Audincourt",
+        "code_postal": null,
+        "exterieur": "balcon",
+        "surface_terrain_m2": null,
+        "prix_annonce": 52000.0
+      },
+      "duree_s": 0.82
+    },
+    {
+      "id": 10,
+      "difficulte": "facile",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Appartement",
+            "predit": "Appartement"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 80,
+            "predit": 80.0
+          },
+          "nb_pieces": {
+            "ok": true,
+            "exact": true,
+            "attendu": 4,
+            "predit": 4
+          },
+          "commune": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Danjoutin",
+            "predit": "Danjoutin"
+          },
+          "code_postal": {
+            "ok": true,
+            "exact": true,
+            "attendu": "90400",
+            "predit": "90400"
+          },
+          "exterieur": {
+            "ok": false,
+            "exact": false,
+            "attendu": "terrasse",
+            "predit": "aucun"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 149000,
+            "predit": 149000.0
+          }
+        },
+        "tout_ok": false,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Appartement",
+        "surface_m2": 80.0,
+        "nb_pieces": 4,
+        "commune": "Danjoutin",
+        "code_postal": "90400",
+        "exterieur": "aucun",
+        "surface_terrain_m2": null,
+        "prix_annonce": 149000.0
+      },
+      "duree_s": 0.85
+    },
+    {
+      "id": 11,
+      "difficulte": "moyen",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Appartement",
+            "predit": "Appartement"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 82,
+            "predit": 82.0
+          },
+          "nb_pieces": {
+            "ok": true,
+            "exact": true,
+            "attendu": 4,
+            "predit": 4
+          },
+          "commune": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Belfort",
+            "predit": "Belfort"
+          },
+          "code_postal": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "exterieur": {
+            "ok": true,
+            "exact": true,
+            "attendu": "balcon",
+            "predit": "balcon"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 112000,
+            "predit": 112000.0
+          }
+        },
+        "tout_ok": true,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Appartement",
+        "surface_m2": 82.0,
+        "nb_pieces": 4,
+        "commune": "Belfort",
+        "code_postal": null,
+        "exterieur": "balcon",
+        "surface_terrain_m2": null,
+        "prix_annonce": 112000.0
+      },
+      "duree_s": 0.78
+    },
+    {
+      "id": 12,
+      "difficulte": "moyen",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Appartement",
+            "predit": "Appartement"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 24,
+            "predit": 24.0
+          },
+          "nb_pieces": {
+            "ok": true,
+            "exact": true,
+            "attendu": 1,
+            "predit": 1
+          },
+          "commune": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Besançon",
+            "predit": "Besançon"
+          },
+          "code_postal": {
+            "ok": false,
+            "exact": false,
+            "attendu": null,
+            "predit": "null"
+          },
+          "exterieur": {
+            "ok": true,
+            "exact": true,
+            "attendu": "aucun",
+            "predit": "aucun"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 69000,
+            "predit": 69000.0
+          }
+        },
+        "tout_ok": false,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Appartement",
+        "surface_m2": 24.0,
+        "nb_pieces": 1,
+        "commune": "Besançon",
+        "code_postal": "null",
+        "exterieur": "aucun",
+        "surface_terrain_m2": null,
+        "prix_annonce": 69000.0
+      },
+      "duree_s": 0.82
+    },
+    {
+      "id": 13,
+      "difficulte": "moyen",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Maison",
+            "predit": "Maison"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 105,
+            "predit": 105.0
+          },
+          "nb_pieces": {
+            "ok": false,
+            "exact": false,
+            "attendu": 4,
+            "predit": 3
+          },
+          "commune": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Offemont",
+            "predit": "Offemont"
+          },
+          "code_postal": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "exterieur": {
+            "ok": true,
+            "exact": true,
+            "attendu": "jardin",
+            "predit": "jardin"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 520,
+            "predit": 520.0
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 219000,
+            "predit": 219000.0
+          }
+        },
+        "tout_ok": false,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Maison",
+        "surface_m2": 105.0,
+        "nb_pieces": 3,
+        "commune": "Offemont",
+        "code_postal": null,
+        "exterieur": "jardin",
+        "surface_terrain_m2": 520.0,
+        "prix_annonce": 219000.0
+      },
+      "duree_s": 0.76
+    },
+    {
+      "id": 14,
+      "difficulte": "moyen",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Appartement",
+            "predit": "Appartement"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 78,
+            "predit": 78.0
+          },
+          "nb_pieces": {
+            "ok": true,
+            "exact": true,
+            "attendu": 3,
+            "predit": 3
+          },
+          "commune": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Montbéliard",
+            "predit": "Montbéliard"
+          },
+          "code_postal": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "exterieur": {
+            "ok": true,
+            "exact": true,
+            "attendu": "balcon",
+            "predit": "balcon"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 89000,
+            "predit": 89000.0
+          }
+        },
+        "tout_ok": true,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Appartement",
+        "surface_m2": 78.0,
+        "nb_pieces": 3,
+        "commune": "Montbéliard",
+        "code_postal": null,
+        "exterieur": "balcon",
+        "surface_terrain_m2": null,
+        "prix_annonce": 89000.0
+      },
+      "duree_s": 0.93
+    },
+    {
+      "id": 15,
+      "difficulte": "moyen",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Maison",
+            "predit": "Maison"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 90,
+            "predit": 90.0
+          },
+          "nb_pieces": {
+            "ok": false,
+            "exact": false,
+            "attendu": 5,
+            "predit": 3
+          },
+          "commune": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Ornans",
+            "predit": "Ornans"
+          },
+          "code_postal": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "exterieur": {
+            "ok": true,
+            "exact": true,
+            "attendu": "jardin",
+            "predit": "jardin"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 700,
+            "predit": 700.0
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 198000,
+            "predit": 198000.0
+          }
+        },
+        "tout_ok": false,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Maison",
+        "surface_m2": 90.0,
+        "nb_pieces": 3,
+        "commune": "Ornans",
+        "code_postal": null,
+        "exterieur": "jardin",
+        "surface_terrain_m2": 700.0,
+        "prix_annonce": 198000.0
+      },
+      "duree_s": 0.74
+    },
+    {
+      "id": 16,
+      "difficulte": "moyen",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Appartement",
+            "predit": "Appartement"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 45,
+            "predit": 45.0
+          },
+          "nb_pieces": {
+            "ok": true,
+            "exact": true,
+            "attendu": 2,
+            "predit": 2
+          },
+          "commune": {
+            "ok": false,
+            "exact": false,
+            "attendu": "Morteau",
+            "predit": "Mortea"
+          },
+          "code_postal": {
+            "ok": true,
+            "exact": true,
+            "attendu": "25500",
+            "predit": "25500"
+          },
+          "exterieur": {
+            "ok": true,
+            "exact": true,
+            "attendu": "terrasse",
+            "predit": "terrasse"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 135000,
+            "predit": 135000.0
+          }
+        },
+        "tout_ok": false,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Appartement",
+        "surface_m2": 45.0,
+        "nb_pieces": 2,
+        "commune": "Mortea",
+        "code_postal": "25500",
+        "exterieur": "terrasse",
+        "surface_terrain_m2": null,
+        "prix_annonce": 135000.0
+      },
+      "duree_s": 0.79
+    },
+    {
+      "id": 17,
+      "difficulte": "moyen",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Maison",
+            "predit": "Maison"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 140,
+            "predit": 140.0
+          },
+          "nb_pieces": {
+            "ok": true,
+            "exact": true,
+            "attendu": 6,
+            "predit": 6
+          },
+          "commune": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Luxeuil-les-Bains",
+            "predit": "Luxeuil-les-Bains"
+          },
+          "code_postal": {
+            "ok": true,
+            "exact": true,
+            "attendu": "70300",
+            "predit": "70300"
+          },
+          "exterieur": {
+            "ok": true,
+            "exact": true,
+            "attendu": "jardin",
+            "predit": "jardin"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 900,
+            "predit": 900.0
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 159000,
+            "predit": 159000.0
+          }
+        },
+        "tout_ok": true,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Maison",
+        "surface_m2": 140.0,
+        "nb_pieces": 6,
+        "commune": "Luxeuil-les-Bains",
+        "code_postal": "70300",
+        "exterieur": "jardin",
+        "surface_terrain_m2": 900.0,
+        "prix_annonce": 159000.0
+      },
+      "duree_s": 0.8
+    },
+    {
+      "id": 18,
+      "difficulte": "moyen",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Appartement",
+            "predit": "Appartement"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 63.5,
+            "predit": 63.5
+          },
+          "nb_pieces": {
+            "ok": true,
+            "exact": true,
+            "attendu": 3,
+            "predit": 3
+          },
+          "commune": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Delle",
+            "predit": "Delle"
+          },
+          "code_postal": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "exterieur": {
+            "ok": true,
+            "exact": true,
+            "attendu": "balcon",
+            "predit": "balcon"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 72500,
+            "predit": 72500.0
+          }
+        },
+        "tout_ok": true,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Appartement",
+        "surface_m2": 63.5,
+        "nb_pieces": 3,
+        "commune": "Delle",
+        "code_postal": null,
+        "exterieur": "balcon",
+        "surface_terrain_m2": null,
+        "prix_annonce": 72500.0
+      },
+      "duree_s": 0.75
+    },
+    {
+      "id": 19,
+      "difficulte": "moyen",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Maison",
+            "predit": "Maison"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 115,
+            "predit": 115.0
+          },
+          "nb_pieces": {
+            "ok": true,
+            "exact": true,
+            "attendu": 5,
+            "predit": 5
+          },
+          "commune": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Lure",
+            "predit": "Lure"
+          },
+          "code_postal": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "exterieur": {
+            "ok": true,
+            "exact": true,
+            "attendu": "jardin",
+            "predit": "jardin"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 650,
+            "predit": 650.0
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 125000,
+            "predit": 125000.0
+          }
+        },
+        "tout_ok": true,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Maison",
+        "surface_m2": 115.0,
+        "nb_pieces": 5,
+        "commune": "Lure",
+        "code_postal": null,
+        "exterieur": "jardin",
+        "surface_terrain_m2": 650.0,
+        "prix_annonce": 125000.0
+      },
+      "duree_s": 0.75
+    },
+    {
+      "id": 20,
+      "difficulte": "moyen",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Appartement",
+            "predit": "Appartement"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 92,
+            "predit": 92.0
+          },
+          "nb_pieces": {
+            "ok": true,
+            "exact": true,
+            "attendu": 4,
+            "predit": 4
+          },
+          "commune": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Vesoul",
+            "predit": "Vesoul"
+          },
+          "code_postal": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "exterieur": {
+            "ok": true,
+            "exact": true,
+            "attendu": "terrasse",
+            "predit": "terrasse"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 189000,
+            "predit": 189000.0
+          }
+        },
+        "tout_ok": true,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Appartement",
+        "surface_m2": 92.0,
+        "nb_pieces": 4,
+        "commune": "Vesoul",
+        "code_postal": null,
+        "exterieur": "terrasse",
+        "surface_terrain_m2": null,
+        "prix_annonce": 189000.0
+      },
+      "duree_s": 0.83
+    },
+    {
+      "id": 21,
+      "difficulte": "piege",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Maison",
+            "predit": "Maison"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 120,
+            "predit": 120.0
+          },
+          "nb_pieces": {
+            "ok": true,
+            "exact": true,
+            "attendu": 5,
+            "predit": 5
+          },
+          "commune": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Essert",
+            "predit": "Essert"
+          },
+          "code_postal": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "exterieur": {
+            "ok": true,
+            "exact": true,
+            "attendu": "jardin",
+            "predit": "jardin"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 1200,
+            "predit": 1200.0
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 245000,
+            "predit": 245000.0
+          }
+        },
+        "tout_ok": true,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Maison",
+        "surface_m2": 120.0,
+        "nb_pieces": 5,
+        "commune": "Essert",
+        "code_postal": null,
+        "exterieur": "jardin",
+        "surface_terrain_m2": 1200.0,
+        "prix_annonce": 245000.0
+      },
+      "duree_s": 0.85
+    },
+    {
+      "id": 22,
+      "difficulte": "piege",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Appartement",
+            "predit": "Appartement"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 70,
+            "predit": 70.0
+          },
+          "nb_pieces": {
+            "ok": true,
+            "exact": true,
+            "attendu": 3,
+            "predit": 3
+          },
+          "commune": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Besançon",
+            "predit": "Besançon"
+          },
+          "code_postal": {
+            "ok": false,
+            "exact": false,
+            "attendu": null,
+            "predit": "null"
+          },
+          "exterieur": {
+            "ok": true,
+            "exact": true,
+            "attendu": "aucun",
+            "predit": "aucun"
+          },
+          "surface_terrain_m2": {
+            "ok": false,
+            "exact": false,
+            "attendu": null,
+            "predit": 18.0
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 139000,
+            "predit": 139000.0
+          }
+        },
+        "tout_ok": false,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Appartement",
+        "surface_m2": 70.0,
+        "nb_pieces": 3,
+        "commune": "Besançon",
+        "code_postal": "null",
+        "exterieur": "aucun",
+        "surface_terrain_m2": 18.0,
+        "prix_annonce": 139000.0
+      },
+      "duree_s": 0.81
+    },
+    {
+      "id": 23,
+      "difficulte": "piege",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Maison",
+            "predit": "Maison"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 100,
+            "predit": 100.0
+          },
+          "nb_pieces": {
+            "ok": true,
+            "exact": true,
+            "attendu": 5,
+            "predit": 5
+          },
+          "commune": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Grandvillars",
+            "predit": "Grandvillars"
+          },
+          "code_postal": {
+            "ok": false,
+            "exact": false,
+            "attendu": null,
+            "predit": "25170"
+          },
+          "exterieur": {
+            "ok": false,
+            "exact": false,
+            "attendu": "jardin",
+            "predit": "aucun"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 800,
+            "predit": 800.0
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          }
+        },
+        "tout_ok": false,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Maison",
+        "surface_m2": 100.0,
+        "nb_pieces": 5,
+        "commune": "Grandvillars",
+        "code_postal": "25170",
+        "exterieur": "aucun",
+        "surface_terrain_m2": 800.0,
+        "prix_annonce": null
+      },
+      "duree_s": 0.74
+    },
+    {
+      "id": 24,
+      "difficulte": "piege",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Appartement",
+            "predit": "Appartement"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 55,
+            "predit": 55.0
+          },
+          "nb_pieces": {
+            "ok": true,
+            "exact": true,
+            "attendu": 2,
+            "predit": 2
+          },
+          "commune": {
+            "ok": false,
+            "exact": false,
+            "attendu": null,
+            "predit": "Nord Franche-Comté"
+          },
+          "code_postal": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "exterieur": {
+            "ok": true,
+            "exact": true,
+            "attendu": "balcon",
+            "predit": "balcon"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 85000,
+            "predit": 85000.0
+          }
+        },
+        "tout_ok": false,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Appartement",
+        "surface_m2": 55.0,
+        "nb_pieces": 2,
+        "commune": "Nord Franche-Comté",
+        "code_postal": null,
+        "exterieur": "balcon",
+        "surface_terrain_m2": null,
+        "prix_annonce": 85000.0
+      },
+      "duree_s": 0.93
+    },
+    {
+      "id": 25,
+      "difficulte": "piege",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Maison",
+            "predit": "Maison"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "nb_pieces": {
+            "ok": true,
+            "exact": true,
+            "attendu": 4,
+            "predit": 4
+          },
+          "commune": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Beaucourt",
+            "predit": "Beaucourt"
+          },
+          "code_postal": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "exterieur": {
+            "ok": true,
+            "exact": true,
+            "attendu": "jardin",
+            "predit": "jardin"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 500,
+            "predit": 500.0
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 129000,
+            "predit": 129000.0
+          }
+        },
+        "tout_ok": true,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Maison",
+        "surface_m2": null,
+        "nb_pieces": 4,
+        "commune": "Beaucourt",
+        "code_postal": null,
+        "exterieur": "jardin",
+        "surface_terrain_m2": 500.0,
+        "prix_annonce": 129000.0
+      },
+      "duree_s": 0.75
+    },
+    {
+      "id": 26,
+      "difficulte": "piege",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Maison",
+            "predit": "Maison"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 85,
+            "predit": 85.0
+          },
+          "nb_pieces": {
+            "ok": true,
+            "exact": true,
+            "attendu": 4,
+            "predit": 4
+          },
+          "commune": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Champagney",
+            "predit": "Champagney"
+          },
+          "code_postal": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "exterieur": {
+            "ok": true,
+            "exact": true,
+            "attendu": "jardin",
+            "predit": "jardin"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 2500,
+            "predit": 2500.0
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 135000,
+            "predit": 135000.0
+          }
+        },
+        "tout_ok": true,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Maison",
+        "surface_m2": 85.0,
+        "nb_pieces": 4,
+        "commune": "Champagney",
+        "code_postal": null,
+        "exterieur": "jardin",
+        "surface_terrain_m2": 2500.0,
+        "prix_annonce": 135000.0
+      },
+      "duree_s": 0.83
+    },
+    {
+      "id": 27,
+      "difficulte": "piege",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Appartement",
+            "predit": "Appartement"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 45,
+            "predit": 45.0
+          },
+          "nb_pieces": {
+            "ok": true,
+            "exact": true,
+            "attendu": 2,
+            "predit": 2
+          },
+          "commune": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Montbéliard",
+            "predit": "Montbéliard"
+          },
+          "code_postal": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "exterieur": {
+            "ok": true,
+            "exact": true,
+            "attendu": "aucun",
+            "predit": "aucun"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 210000,
+            "predit": 210000.0
+          }
+        },
+        "tout_ok": true,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Appartement",
+        "surface_m2": 45.0,
+        "nb_pieces": 2,
+        "commune": "Montbéliard",
+        "code_postal": null,
+        "exterieur": "aucun",
+        "surface_terrain_m2": null,
+        "prix_annonce": 210000.0
+      },
+      "duree_s": 0.79
+    },
+    {
+      "id": 28,
+      "difficulte": "piege",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Maison",
+            "predit": "Maison"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 150,
+            "predit": 150.0
+          },
+          "nb_pieces": {
+            "ok": true,
+            "exact": true,
+            "attendu": 7,
+            "predit": 7
+          },
+          "commune": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Belfort",
+            "predit": "Belfort"
+          },
+          "code_postal": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "exterieur": {
+            "ok": true,
+            "exact": true,
+            "attendu": "jardin",
+            "predit": "jardin"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 600,
+            "predit": 600.0
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 69000,
+            "predit": 69000.0
+          }
+        },
+        "tout_ok": true,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Maison",
+        "surface_m2": 150.0,
+        "nb_pieces": 7,
+        "commune": "Belfort",
+        "code_postal": null,
+        "exterieur": "jardin",
+        "surface_terrain_m2": 600.0,
+        "prix_annonce": 69000.0
+      },
+      "duree_s": 0.79
+    },
+    {
+      "id": 29,
+      "difficulte": "piege",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Appartement",
+            "predit": "Appartement"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 68,
+            "predit": 68.0
+          },
+          "nb_pieces": {
+            "ok": true,
+            "exact": true,
+            "attendu": 3,
+            "predit": 3
+          },
+          "commune": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Pontarlier",
+            "predit": "Pontarlier"
+          },
+          "code_postal": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "exterieur": {
+            "ok": true,
+            "exact": true,
+            "attendu": "balcon",
+            "predit": "balcon"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 172000,
+            "predit": 172000.0
+          }
+        },
+        "tout_ok": true,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Appartement",
+        "surface_m2": 68.0,
+        "nb_pieces": 3,
+        "commune": "Pontarlier",
+        "code_postal": null,
+        "exterieur": "balcon",
+        "surface_terrain_m2": null,
+        "prix_annonce": 172000.0
+      },
+      "duree_s": 0.77
+    },
+    {
+      "id": 30,
+      "difficulte": "piege",
+      "comparaison": {
+        "champs": {
+          "type_bien": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Maison",
+            "predit": "Maison"
+          },
+          "surface_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": 105,
+            "predit": 105.0
+          },
+          "nb_pieces": {
+            "ok": false,
+            "exact": false,
+            "attendu": 5,
+            "predit": 3
+          },
+          "commune": {
+            "ok": true,
+            "exact": true,
+            "attendu": "Valentigney",
+            "predit": "Valentigney"
+          },
+          "code_postal": {
+            "ok": false,
+            "exact": false,
+            "attendu": null,
+            "predit": "25400"
+          },
+          "exterieur": {
+            "ok": true,
+            "exact": true,
+            "attendu": "terrasse",
+            "predit": "terrasse"
+          },
+          "surface_terrain_m2": {
+            "ok": true,
+            "exact": true,
+            "attendu": null,
+            "predit": null
+          },
+          "prix_annonce": {
+            "ok": true,
+            "exact": true,
+            "attendu": 155000,
+            "predit": 155000.0
+          }
+        },
+        "tout_ok": false,
+        "valide": true
+      },
+      "predit": {
+        "type_bien": "Maison",
+        "surface_m2": 105.0,
+        "nb_pieces": 3,
+        "commune": "Valentigney",
+        "code_postal": "25400",
+        "exterieur": "terrasse",
+        "surface_terrain_m2": null,
+        "prix_annonce": 155000.0
+      },
+      "duree_s": 0.78
+    }
+  ]
+}
