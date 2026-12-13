@@ -2,7 +2,7 @@
 
 Projet BUT3, module IA, sujet 9 : **Régression × Sorties structurées**.
 
-Binôme : …
+Binôme : Lucas Requena et Damien Bretteville
 
 Un LLM lit une annonce immobilière rédigée en texte libre et en extrait les caractéristiques
 (type de bien, surface, nombre de pièces, commune, extérieur, terrain, prix affiché) sous forme
