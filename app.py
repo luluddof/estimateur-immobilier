@@ -25,6 +25,18 @@ try:
 except ImportError:
     pass
 
+AUTRE_MODELE = "__autre__"
+MODELES_LLM = {
+    "": f"Modèle du .env ({os.getenv('LLM_MODEL', 'non défini')})",
+    "anthropic/claude-haiku-5.5": "Claude Haiku 5.5 · Anthropic · 0,10 $ / 0,50 $",
+    "openai/gpt-6-luna": "GPT-6 Luna · OpenAI · 0,10 $ / 0,50 $",
+    "mistralai/mistral-small-2603": "Mistral Small (2026) · 0,15 $ / 0,60 $",
+    "google/gemini-3.5-flash-lite": "Gemini 3.5 Flash Lite · Google · 0,30 $ / 2,50 $",
+    "mistralai/mistral-small-3.2-24b-instruct": "Mistral Small 3.2 · modèle des expériences · 0,07 $ / 0,20 $",
+    "meta-llama/llama-3.1-8b-instruct": "Llama 3.1 8B · petit modèle de comparaison · 0,05 $ / 0,08 $",
+    AUTRE_MODELE: "Autre modèle (saisir l'identifiant)…",
+}
+
 ERREUR_EXTRACTION = None
 try:
     from src import extraction as mod_extraction
@@ -302,7 +314,16 @@ def onglet_estimer() -> None:
     texte = st.text_area("Texte de l'annonce", value=texte_defaut, height=180, key=f"texte_{choix}")
     c1, c2 = st.columns([1, 3])
     few_shot = c1.checkbox("Few-shot", value=False, help="Ajoute des exemples annotés dans le prompt.")
-    modele_llm = c2.text_input("Modèle LLM (vide = LLM_MODEL du .env)", value="") or None
+    choix_modele = c2.selectbox(
+        "Modèle LLM",
+        list(MODELES_LLM),
+        format_func=lambda m: MODELES_LLM[m],
+        help="Modèles OpenRouter récents avec un bon rapport coût / qualité. Prix en dollars par million de tokens (entrée / sortie).",
+    )
+    if choix_modele == AUTRE_MODELE:
+        modele_llm = c2.text_input("Identifiant OpenRouter", value="", placeholder="fournisseur/modele") or None
+    else:
+        modele_llm = choix_modele or None
 
     if st.button("Extraire avec le LLM", type="primary", disabled=not texte.strip()):
         with st.spinner("Appel au LLM…"):
