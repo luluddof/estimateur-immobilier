@@ -263,6 +263,46 @@ Les verdicts sur les annonces de démonstration sont cohérents : l'annonce 27 (
 28 (maison de 150 m² à Belfort à 69 000 €) est signalée sous-évaluée, alors que le texte précise
 « travaux à prévoir » : le modèle ne peut pas le savoir (voir les limites).
 
+### Remplacer le LLM par des modèles décisionnels : Jev 1.14 + Clairic
+
+Un **modèle décisionnel** (« System One ») ne génère pas de texte. Il reçoit un état (ici le texte
+de l'annonce) et des questions typées, et il rend une réponse typée avec une probabilité. Il ne
+peut pas produire une valeur hors du type demandé. Nous en combinons deux, appelés en parallèle
+via les endpoints `alpha` d'OpenRouter (`src/decision.py`) :
+
+- **Jev 1.14** (TypeSafe AI, `/api/alpha/decisions`) décide les champs à choix : `type_bien`
+  et `exterieur`, avec une question `choice` par champ ;
+- **Clairic** (Cloudflare, `/api/alpha/extractions`) extrait les champs libres : surface, pièces,
+  commune, code postal, terrain et prix. Chaque valeur vient avec sa position dans le texte et
+  `p_null`, la probabilité que l'information soit absente. Au-dessus de 0,5, le champ vaut `null`.
+
+Les consignes de chaque champ sont les `description` du schéma Pydantic `Annonce`. La sortie est
+validée par le même schéma : le reste de l'application ne change pas. Dans l'application, cette
+option s'appelle « Jev 1.14 + Clairic » dans la liste des modèles.
+
+| | Mistral Small 3.2 few-shot | Jev 1.14 + Clairic |
+|---|---|---|
+| Annonces entièrement justes | 93,3 % | **100 %** |
+| dont annonces pièges | 100 % | **100 %** |
+| JSON valides | 100 % | 100 % |
+| Tokens d'entrée par annonce | 627 | 1 744 |
+| Tokens de sortie | payants | gratuits |
+| Coût par annonce | ≈ 0,00006 $ | ≈ 0,00015 $ |
+| Durée moyenne | 1,9 s | 2,4 s |
+| Chaîne complète : écart max de prix | 2,8 % | **0 %** (28 / 28 prix identiques) |
+
+Ce qu'on en retient :
+
+- Sur nos 30 annonces, les modèles décisionnels ne font **aucune erreur**, même sur le comptage
+  des pièces, l'erreur la plus fréquente des LLM. Le type de sortie est garanti par construction :
+  Jev ne peut répondre qu'une des options proposées.
+- Ce n'est **pas moins cher** ici : les deux appels envoient le texte et les consignes de tous
+  les champs. Le coût reste de l'ordre de 0,0002 centime par annonce.
+- L'endpoint `alpha` est récent. Pendant nos tests, un appel sur 30 environ restait bloqué : un
+  délai de 20 s et un nouvel essai automatique corrigent le problème.
+- 30 annonces écrites par nous restent un petit échantillon : 100 % ici ne veut pas dire
+  « jamais d'erreur ».
+
 ## Limites constatées
 
 - **DVF ne décrit pas l'état du bien.** L'annonce 28 (« travaux à prévoir ») est jugée
@@ -296,6 +336,7 @@ Les verdicts sur les annonces de démonstration sont cohérents : l'annonce 27 (
 app.py                         interface Streamlit
 src/llm.py                     client OpenAI-compatible, relances sur 429
 src/extraction.py              schéma Annonce, prompt, exemples few-shot, extraire()
+src/decision.py                extraction sans LLM : Jev 1.14 (choix) + Clairic (valeurs), API OpenRouter alpha
 src/modele.py                  chargement du modèle, commune -> coordonnées, predire_prix(), verdict()
 scripts/telecharger_dvf.py     téléchargement DVF
 scripts/preparer_donnees.py    nettoyage DVF

@@ -5,6 +5,7 @@ from typing import Literal, Optional
 import openai
 from pydantic import BaseModel, Field, ValidationError
 
+from src import decision
 from src.llm import MODELE, appeler
 
 
@@ -150,6 +151,8 @@ def extraire_avec_infos(
     texte: str, few_shot: bool = False, modele: str | None = None
 ) -> tuple[Annonce, dict]:
     modele = modele or MODELE
+    if modele == decision.IDENTIFIANT:
+        return decision.extraire_avec_infos(texte)
     debut = time.perf_counter()
     try:
         reponse = appeler(

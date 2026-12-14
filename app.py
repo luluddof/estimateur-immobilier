@@ -28,6 +28,7 @@ except ImportError:
 AUTRE_MODELE = "__autre__"
 MODELES_LLM = {
     "": f"Modèle du .env ({os.getenv('LLM_MODEL', 'non défini')})",
+    "system-one/jev-clairic": "Jev 1.14 + Clairic · modèles décisionnels, sans LLM · entrée 0,04 $ + 0,10 $, sortie gratuite",
     "anthropic/claude-haiku-5.5": "Claude Haiku 5.5 · Anthropic · 0,10 $ / 0,50 $",
     "openai/gpt-6-luna": "GPT-6 Luna · OpenAI · 0,10 $ / 0,50 $",
     "mistralai/mistral-small-2603": "Mistral Small (2026) · 0,15 $ / 0,60 $",
@@ -345,10 +346,14 @@ def onglet_estimer() -> None:
         st.markdown("**JSON extrait (conforme au schéma `Annonce`)**")
         st.json(res["champs"])
     with c2:
-        infos = res["infos"]
+        infos = dict(res["infos"] or {})
+        confiances = infos.pop("confiances", None)
         if infos:
             st.markdown("**Coût de l'appel**")
             st.dataframe(pd.DataFrame([infos]).T.rename(columns={0: "valeur"}).astype(str), width="stretch")
+        if confiances:
+            st.markdown("**Confiance des modèles décisionnels par champ**")
+            st.dataframe(pd.Series(confiances, name="confiance").to_frame(), width="stretch")
         if res.get("attendu"):
             st.markdown("**Valeurs attendues (annotation)**")
             comparaison = pd.DataFrame(
